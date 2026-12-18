@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Game — Kartu Tertinggi</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f3d2e;color:#fff;text-align:center;margin:0;padding:32px 16px}
+h1{margin:0 0 8px}.arena{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin:28px auto}
+.card{width:150px;height:210px;background:#fff;color:#111;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:64px;box-shadow:0 12px 30px #0008}
+.card small{font-size:16px;color:#555}.red{color:#c62828}
+button{background:#ffc107;border:0;border-radius:999px;padding:14px 28px;font-size:18px;font-weight:700;cursor:pointer}
+button:hover{background:#ffca28}#hasil{font-size:24px;font-weight:700;min-height:36px}
+</style>
+</head>
+<body>
+<h1>🃏 Card Game</h1>
+<p>Kartu tertinggi menang. As adalah kartu tertinggi.</p>
+<p>Skor — Kamu: <b id="skorKamu">0</b> · Komputer: <b id="skorKomputer">0</b> · Seri: <b id="seri">0</b></p>
+<div class="arena">
+<div><div class="card" id="kartuKamu">?</div><p>Kartu kamu</p></div>
+<div><div class="card" id="kartuKomputer">?</div><p>Kartu komputer</p></div>
+</div>
+<p id="hasil">Tekan tombol untuk mulai.</p>
+<button id="main">Ambil Kartu</button>
+<script>
+const nilai=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const simbol=[['♠',false],['♥',true],['♦',true],['♣',false]];
+let skorKamu=0,skorKomputer=0,seri=0;
+function ambil(){return{n:Math.floor(Math.random()*13),s:simbol[Math.floor(Math.random()*4)]}}
+function tampil(el,k){el.innerHTML=nilai[k.n]+k.s[0]+'<small>'+(k.s[1]?'merah':'hitam')+'</small>';el.classList.toggle('red',k.s[1])}
+document.getElementById('main').onclick=()=>{
+const kamu=ambil(),komputer=ambil();
+tampil(document.getElementById('kartuKamu'),kamu);
+tampil(document.getElementById('kartuKomputer'),komputer);
+let pesan='Seri!';
+if(kamu.n>komputer.n){skorKamu++;pesan='🎉 Kamu menang!';}
+else if(kamu.n<komputer.n){skorKomputer++;pesan='Komputer menang.';}
+else seri++;
+document.getElementById('hasil').textContent=pesan;
+document.getElementById('skorKamu').textContent=skorKamu;
+document.getElementById('skorKomputer').textContent=skorKomputer;
+document.getElementById('seri').textContent=seri;
+};
+</script>
+</body>
+</html>
